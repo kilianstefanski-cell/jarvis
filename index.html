@@ -1087,7 +1087,7 @@ function micUi(){
   var t=listening?"Mikro: hört zu":convo?(needTap?"Mikro: tippen":"Mikro: bereit"):"Mikro: aus";
   $("micState").textContent=t;
   $("mic").classList.toggle("need",convo&&needTap&&!listening);
-  $("micHint").textContent=listening?"Ich höre dir zu. Sprich einfach.":convo?(needTap?"Tippe einmal auf den Knopf, dann höre ich wieder zu":"Gespräch läuft. Tippe zum Beenden."):"Tippe auf den Knopf, dann reden wir";
+  $("micHint").textContent=listening?"Ich höre zu. Hört er nicht, tippe auf den Knopf.":convo?(needTap?"Tippe einmal auf den Knopf, dann höre ich wieder zu":"Tippe auf den Knopf und sprich."):"Tippe auf den Knopf, dann reden wir";
 }
 function setListening(on){listening=on;$("mic").classList.toggle("rec",on);if(on){MODE.v="listen";needTap=false}else if(MODE.v==="listen")MODE.v="idle";micUi()}
 function stopListen(){
@@ -1128,13 +1128,12 @@ function startSR(fromTap){
 var lastTry=0;setInterval(function(){var n=Date.now();if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec&&n-lastTry>5000){lastTry=n;startListen(false)}},1500);
 function convoOn(){convo=true;needTap=false;micUi();startListen(true)}
 function convoOff(){convo=false;needTap=false;stopListen();hardStopSpeech();sub("");micUi()}
-$("mic").addEventListener("click",function(){
-  if(listening){convoOff();return}
-  if(MODE.v==="speak"){hardStopSpeech();convoOn();return}
-  if(convo&&needTap){needTap=false;startListen(true);return}
-  if(convo){convoOff();return}
-  convoOn();
-});
+function tapListen(){
+  hardStopSpeech();convo=true;needTap=false;srBlocked=srBlocked&&false;stopListen();muteUntil=0;busy=false;
+  startListen(true);
+}
+$("mic").addEventListener("click",tapListen);
+if($("rb"))$("rb").addEventListener("click",tapListen);
 $("kbBtn").addEventListener("click",function(){var f=$("cmd");f.hidden=!f.hidden;if(!f.hidden)$("q").focus()});
 async function ask(userText,opts){
   opts=opts||{};
