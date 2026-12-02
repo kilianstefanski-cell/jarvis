@@ -1,0 +1,560 @@
+{
+ "news": [
+  {
+   "id": "cn",
+   "reg": "China",
+   "lat": 39.9,
+   "lon": 116.4,
+   "c": [
+    "China",
+    "North Korea"
+   ],
+   "ttl": "Xi empfängt Kim Jong Un zum Staatsbesuch in Peking",
+   "txt": "Chinas Präsident Xi Jinping hat Nordkoreas Machthaber Kim Jong Un in Peking zum Staatsbesuch empfangen. Solche Treffen werden in Washington, Seoul und Brüssel genau gelesen.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "us-zoll",
+   "reg": "USA und EU",
+   "lat": 38.9,
+   "lon": -77,
+   "c": [
+    "United States of America"
+   ],
+   "ttl": "USA planen zusätzliche Zölle auf Stahl und Aluminium aus der EU",
+   "txt": "Die USA wollen zusätzliche Zölle auf Stahl und Aluminium aus der EU verhängen, bis zu 50 Prozent. Für europäische Hersteller und die Industrie wäre das ein spürbarer Schlag.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "ee",
+   "reg": "Estland und Lettland",
+   "lat": 59.4,
+   "lon": 28,
+   "c": [
+    "Estonia",
+    "Russia"
+   ],
+   "ttl": "Estland schließt die Grenze zu Russland, Lkw stauen sich in Lettland",
+   "txt": "Nach Estlands Grenzschließung zu Russland stauen sich hunderte Lastwagen an der lettischen Grenze. Der Verkehr weicht auf die Nachbarroute aus.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "nato",
+   "reg": "Brüssel",
+   "lat": 50.85,
+   "lon": 4.35,
+   "c": [
+    "Belgium"
+   ],
+   "ttl": "Nato-Außenminister beraten über Schutz vor russischen Angriffen",
+   "txt": "Die Außenminister der Nato-Staaten treffen sich ab 9.30 Uhr in Brüssel und beraten über weitere Maßnahmen zum Schutz des Bündnisgebiets vor russischen Angriffen.",
+   "url": "https://news.de/panorama/860235709/2-dezember-2026-news-themen-des-tages-was-passiert-heute-in-deutschland-und-der-welt-das-ist-heute-am-02-12-2026-wichtig-in-den-nachrichten-aus-politik-wirtschaft-sport-und-co/1",
+   "src": "news.de"
+  },
+  {
+   "id": "de",
+   "reg": "Berlin",
+   "lat": 52.5,
+   "lon": 13.4,
+   "c": [
+    "Germany"
+   ],
+   "ttl": "Bundesregierung einigt sich auf einen Spritpreisdeckel",
+   "txt": "Die Bundesregierung hat sich laut dpa auf die Ausgestaltung eines Spritpreisdeckels geeinigt. Das Kabinett kann ihn heute beschließen. Details blieben zunächst offen.",
+   "url": "https://news.de/panorama/860235709/2-dezember-2026-news-themen-des-tages-was-passiert-heute-in-deutschland-und-der-welt-das-ist-heute-am-02-12-2026-wichtig-in-den-nachrichten-aus-politik-wirtschaft-sport-und-co/1",
+   "src": "news.de"
+  },
+  {
+   "id": "be-ki",
+   "reg": "Belgien",
+   "lat": 50.6,
+   "lon": 4,
+   "c": [
+    "Belgium"
+   ],
+   "ttl": "Google stoppt Bau eines KI-Rechenzentrums in Belgien",
+   "txt": "Wegen eines Wasser-Alarms stoppt Google den Bau eines KI-Rechenzentrums in Belgien. Der Wasserbedarf der KI-Infrastruktur wird zum Standortthema.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "ir",
+   "reg": "Iran",
+   "lat": 35.7,
+   "lon": 51.4,
+   "c": [
+    "Iran",
+    "United States of America"
+   ],
+   "ttl": "Trump: Kein Abkommen mehr mit dem Iran, Ölpreis springt",
+   "txt": "Laut TRT Deutsch erklärt Trump, die USA strebten kein Abkommen mehr mit dem Iran an. Zugleich berichtet ein Weltnachrichten-Überblick, dass die Ölpreise um fast 5 Prozent gestiegen sind, während der UN-Generalsekretär eine Lösung vorschlägt.",
+   "url": "https://www.trtdeutsch.com/audio/c89f006390fc",
+   "src": "TRT Deutsch"
+  },
+  {
+   "id": "ua",
+   "reg": "Ukraine und Russland",
+   "lat": 50.45,
+   "lon": 30.5,
+   "c": [
+    "Ukraine",
+    "Russia"
+   ],
+   "ttl": "Russland und die Ukraine liefern sich tödliche Angriffe",
+   "txt": "Russland und die Ukraine beschießen sich weiter gegenseitig, es gibt Tote. Parallel steht in Brüssel der Schutz des Nato-Gebiets auf der Tagesordnung.",
+   "url": "https://www.trtdeutsch.com/audio/c89f006390fc",
+   "src": "TRT Deutsch"
+  },
+  {
+   "id": "fr",
+   "reg": "Frankreich",
+   "lat": 48.9,
+   "lon": 2.35,
+   "c": [
+    "France"
+   ],
+   "ttl": "Frankreich: Arbeiter und Studenten protestieren weiter",
+   "txt": "In Frankreich gehen Arbeiter und Studenten weiter auf die Straße.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "ca",
+   "reg": "Kalifornien",
+   "lat": 36.8,
+   "lon": -119.4,
+   "c": [
+    "United States of America"
+   ],
+   "ttl": "Kalifornien: Sturm überflutet Straßen",
+   "txt": "Ein Sturm in Kalifornien hat Straßen unter Wasser gesetzt, Surfer gleiten teils durch die überfluteten Straßen.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  },
+  {
+   "id": "wb",
+   "reg": "Westjordanland",
+   "lat": 31.9,
+   "lon": 35.2,
+   "c": [
+    "Palestine",
+    "Israel"
+   ],
+   "ttl": "UN verurteilt Siedlerangriffe auf Kirchen im Westjordanland",
+   "txt": "Die UN verurteilen Angriffe israelischer Siedler auf Kirchen im besetzten Westjordanland.",
+   "url": "https://www.trtdeutsch.com/audio/c89f006390fc",
+   "src": "TRT Deutsch"
+  },
+  {
+   "id": "gr",
+   "reg": "Kykladen",
+   "lat": 37,
+   "lon": 25.4,
+   "c": [
+    "Greece"
+   ],
+   "ttl": "UNESCO: Käseherstellung der Kykladen wird Kulturerbe",
+   "txt": "Die traditionelle Käseherstellung der Kykladen wird UNESCO-Kulturerbe. Eine gute Nachricht zwischen den vielen schlechten.",
+   "url": "https://de.euronews.com/video/2026/12/02/nachrichten-des-tages-2-dezember-2026-mittagsausgabe",
+   "src": "Euronews, Video",
+   "video": true
+  }
+ ],
+ "markets": [
+  {
+   "n": "DAX",
+   "v": "25.558,80",
+   "c": "+0,73 %",
+   "up": true
+  },
+  {
+   "n": "Dow Jones",
+   "v": "50.935,33",
+   "c": "+0,22 %",
+   "up": true
+  },
+  {
+   "n": "MDAX",
+   "v": "29.993,71",
+   "c": "+1,07 %",
+   "up": true
+  },
+  {
+   "n": "Siemens Energy",
+   "v": "DAX-Spitze",
+   "c": "+3,9 %",
+   "up": true
+  },
+  {
+   "n": "Cisco",
+   "v": "Dow-Spitze",
+   "c": "+3,62 %",
+   "up": true
+  },
+  {
+   "n": "Microsoft",
+   "v": "Dow-Schlusslicht",
+   "c": "-2,41 %",
+   "up": false
+  }
+ ],
+ "mktTxt": "Schlusskurse vom 1. Dezember 2026. Der DAX setzte seine Erholung fort, gestützt von besseren Konjunkturdaten und einer niedriger als erwarteten Inflation im Euroraum. Der Dow Jones verbuchte den sechsten Gewinntag in Folge, die Rendite zehnjähriger US-Anleihen sprang über 5 Prozent. Heute steht die erste Schätzung der November-Inflation im Euroraum an, der Oktoberwert lag bei 4,0 Prozent. Die Ölpreise sind stark gestiegen.",
+ "stamp": "Stand 2. Dezember 2026, abends",
+ "mktDate": "1. Dezember",
+ "fx": null,
+ "positions": [
+  {
+   "sym": "NVIDIA",
+   "tick": "NVDA",
+   "qty": 0.689369,
+   "buy": 145.1,
+   "cost": 101.03,
+   "date": "13.11.",
+   "cur": "EUR",
+   "now": null,
+   "nowDate": null,
+   "nowSrc": null
+  },
+  {
+   "sym": "Nebius Group (A)",
+   "tick": "NBIS",
+   "qty": 0.494364,
+   "buy": 101.14,
+   "cost": 51,
+   "date": "13.11.",
+   "cur": "EUR",
+   "now": null,
+   "nowDate": null,
+   "nowSrc": null
+  },
+  {
+   "sym": "Anthropic (IPO)",
+   "tick": "ANT",
+   "qty": 3,
+   "buy": 75.659514,
+   "cost": 227.98,
+   "date": "19.11.",
+   "cur": "EUR",
+   "now": null,
+   "nowDate": null,
+   "nowSrc": null
+  },
+  {
+   "sym": "TSMC (ADR)",
+   "tick": "TSM",
+   "qty": 1,
+   "buy": 335.5,
+   "cost": 336.5,
+   "date": "23.11.",
+   "cur": "EUR",
+   "now": null,
+   "nowDate": null,
+   "nowSrc": null
+  },
+  {
+   "sym": "IonQ",
+   "tick": "IONQ",
+   "qty": 1.970443,
+   "buy": 25.355,
+   "cost": 50.96,
+   "date": "01.12.",
+   "cur": "EUR",
+   "now": null,
+   "nowDate": null,
+   "nowSrc": null
+  }
+ ],
+ "events": [
+  {
+   "when": "2026-12-03",
+   "allday": true,
+   "title": "Kunst Klausur",
+   "cal": "Arbeit"
+  },
+  {
+   "when": "2026-12-06",
+   "allday": true,
+   "title": "2. Advent",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-06",
+   "allday": true,
+   "title": "Nikolaus",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-11",
+   "allday": true,
+   "title": "Physik Klausur",
+   "cal": "Arbeit"
+  },
+  {
+   "when": "2026-12-13",
+   "allday": true,
+   "title": "3. Advent",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-17",
+   "allday": true,
+   "title": "ETH Klausur",
+   "cal": "Arbeit"
+  },
+  {
+   "when": "2026-12-20",
+   "allday": true,
+   "title": "4. Advent",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-22",
+   "allday": true,
+   "title": "Milla Wichteln",
+   "cal": "Arbeit"
+  },
+  {
+   "when": "2026-12-22",
+   "allday": true,
+   "title": "Sonderplan Berufsberatung",
+   "cal": "Arbeit"
+  },
+  {
+   "when": "2026-12-24",
+   "allday": true,
+   "title": "Heiligabend",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-25",
+   "allday": true,
+   "title": "1. Weihnachtsfeiertag",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-26",
+   "allday": true,
+   "title": "2. Weihnachtsfeiertag",
+   "cal": "Feiertage"
+  },
+  {
+   "when": "2026-12-31",
+   "allday": true,
+   "title": "Silvester",
+   "cal": "Feiertage"
+  }
+ ],
+ "eventsStamp": "iPad-Kalender, gelesen am 2.12.2026",
+ "dynamo": {
+  "stand": "Stand 2. Dezember 2026, abends",
+  "liga": {
+   "platz": 12,
+   "punkte": 15,
+   "sp": 13,
+   "bilanz": "4-3-6",
+   "tore": "19:23",
+   "diff": -4,
+   "hinweis": "Stand vor dem Spiel bei Arminia Bielefeld am 4.12. Quelle: bundesliga.com"
+  },
+  "form": [
+   "S",
+   "U",
+   "N",
+   "S"
+  ],
+  "umfeld": [
+   {
+    "platz": 7,
+    "team": "Arminia Bielefeld",
+    "pkt": 18
+   },
+   {
+    "platz": 10,
+    "team": "Eintracht Braunschweig",
+    "pkt": 15
+   },
+   {
+    "platz": 11,
+    "team": "FC St. Pauli",
+    "pkt": 15
+   },
+   {
+    "platz": 12,
+    "team": "Dynamo Dresden",
+    "pkt": 15,
+    "me": true
+   }
+  ],
+  "naechste": [
+   {
+    "d": "Fr 04.12. 17:30",
+    "t": "Arminia Bielefeld - Dynamo",
+    "ort": "Auswärts"
+   },
+   {
+    "d": "Sa 12.12.",
+    "t": "Dynamo - Energie Cottbus",
+    "ort": "Heim"
+   },
+   {
+    "d": "Sa 19.12. 12:00",
+    "t": "Karlsruher SC - Dynamo",
+    "ort": "Auswärts"
+   }
+  ],
+  "letzte": [
+   {
+    "d": "Di 01.12.",
+    "t": "VfB Stuttgart - Dynamo (DFB-Pokal)",
+    "e": "2:1",
+    "r": "N"
+   },
+   {
+    "d": "Sa 28.11.",
+    "t": "Dynamo - FC St. Pauli",
+    "e": "2:1",
+    "r": "S"
+   },
+   {
+    "d": "So 22.11.",
+    "t": "1. FC Kaiserslautern - Dynamo",
+    "e": "2:2",
+    "r": "U"
+   },
+   {
+    "d": "Fr 06.11.",
+    "t": "Dynamo - Greuther Fürth",
+    "e": "3:0",
+    "r": "S"
+   }
+  ],
+  "news": [
+   {
+    "ttl": "Pokal-Aus: Dynamo verliert das Achtelfinale in Stuttgart 1:2",
+    "src": "fussballnationalmannschaft.net",
+    "url": "https://www.fussballnationalmannschaft.net/aufstellung-stuttgart-dresden-dfb-pokal-achtelfinale-123344719.html"
+   },
+   {
+    "ttl": "Heimsieg 2:1 gegen St. Pauli am 28. November",
+    "src": "OneFootball",
+    "url": "https://onefootball.com/de/team/dynamo-dresden-294"
+   },
+   {
+    "ttl": "Dynamo mit 14 Neuzugängen: alle im Überblick",
+    "src": "DIE SACHSEN",
+    "url": "https://www.diesachsen.de/nachrichten/thema/dynamo-dresden"
+   },
+   {
+    "ttl": "Aaron Riedel (20) aus der U21 steht im Profikader",
+    "src": "dynamo-dresden.de",
+    "url": "https://www.dynamo-dresden.de/spieltage/uebersicht/6ae847abcaf7c81e080490d4/2026-VfB_Stuttgart_-_SG_Dynamo_Dresden"
+   },
+   {
+    "ttl": "U21 verstärkt den Oberliga-Kader",
+    "src": "dynamo-dresden.de",
+    "url": "https://www.dynamo-dresden.de/aktuelles/news/nachwuchs/u21-verstaerkt-oberliga-kader/"
+   }
+  ],
+  "prognose": {
+   "formation": "4-2-3-1",
+   "elf": [
+    "Grill",
+    "Sterner",
+    "Rapp",
+    "F. Müller",
+    "Straudi",
+    "R. Wagner",
+    "Raschl",
+    "Čović",
+    "Hauptmann",
+    "Bobzien",
+    "Vermeij"
+   ],
+   "knapp": [
+    "Müller oder Muhamedbegović",
+    "Straudi oder Rossipal",
+    "Bobzien oder Lemmer",
+    "Vermeij oder Daferner"
+   ],
+   "fehlen": "Beim Stand vom 26.11. keine bekannten Ausfälle. Vor dem Spiel in Bielefeld ist das noch offen.",
+   "hinweis": "Prognose nach den letzten Startelfen (buli-tipphilfe, kicker). Die offizielle Aufstellung kommt kurz vor Anpfiff."
+  },
+  "trainer": "Thomas Stamm",
+  "sportchef": "Sören Gonther",
+  "kader": {
+   "Tor": [
+    "Schreiber",
+    "Grill",
+    "Mesenhöler",
+    "Bethke",
+    "Grafe"
+   ],
+   "Abwehr": [
+    "Sterner",
+    "Rapp",
+    "F. Müller",
+    "Straudi",
+    "Rossipal",
+    "Keller",
+    "Muhamedbegović"
+   ],
+   "Mittelfeld": [
+    "R. Wagner",
+    "Raschl",
+    "Hauptmann",
+    "Čović",
+    "Bobzien",
+    "Lemmer",
+    "Inanoglu",
+    "Ezeh",
+    "Menzel"
+   ],
+   "Sturm": [
+    "Vermeij",
+    "Daferner"
+   ]
+  },
+  "neu": [
+   "Rapp",
+   "Straudi",
+   "Raschl",
+   "Muhamedbegović",
+   "Sterner",
+   "R. Wagner",
+   "Inanoglu",
+   "Ezeh",
+   "Keller (fest)",
+   "Bobzien (fest)"
+  ],
+  "fotoUrl": "https://www.dynamo-dresden.de/"
+ },
+ "sf": {
+  "stand": "Stand 2. Dezember 2026",
+  "team": "Sportfreunde 01 Dresden-Nord, A-Junioren",
+  "liga": "Stadtoberliga A-Junioren (Quali 2)",
+  "platz": null,
+  "hinweis": "Die Tabelle konnte ich noch nicht auslesen. Das Update versucht es ab morgen früh.",
+  "tabelleUrl": "https://www.fussball.de/mannschaft/sportfreunde-01-dresden-nord-sportfreunde-01-dresden-nord-sachsen/-/saison/2627/team-id/02PLVNS30C000000VS5489B2VT4FEOV2",
+  "naechste": [
+   {
+    "d": "So 06.12. 14:00",
+    "t": "SF 01 Dresden-Nord - SG Gebergrund Goppeln",
+    "ort": "Heim"
+   },
+   {
+    "d": "Fr 18.12. 19:30",
+    "t": "SpG Helios / Verkehrsbetriebe - SF 01 Dresden-Nord",
+    "ort": "Auswärts"
+   }
+  ]
+ }
+}
