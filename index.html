@@ -306,7 +306,8 @@ tr.sel td{background:rgba(255,90,30,.12)}
     if(!r.ok)throw new Error("HTTP "+r.status);
     var j=await r.json();return {text:(j.content||[]).map(function(c){return c.text||""}).join("")};
   }
-  window.claude={use:async function(n){return n==="sample"?sample:null}};
+  window.claude={use:async function(n){if(n!=="sample")return null;var k="";try{k=localStorage.getItem(K)||""}catch(e){}return k?sample:null}};
+  window.jvSetKey=function(){var k=(window.prompt("Anthropic-Schluessel (sk-ant-...). Bleibt nur auf diesem Geraet:")||"").trim();if(k){try{localStorage.setItem(K,k)}catch(e){}location.reload()}};
   window.JV_STANDALONE=true;
   window.jvResetKey=function(){try{localStorage.removeItem(K)}catch(e){}};
 })();
@@ -1158,12 +1159,31 @@ function route(text,force){
   if(/kalender|termin|tagesplan|mein tag|heute/.test(t)||t==="tag"){goPage(0);openSheet("tag");say(daySummary());return true}
   return false;
 }
+function localAnswer(text){
+  var t=text.toLowerCase(),d=SPORT.dynamo,f=SPORT.sf;
+  function nx(a){return a&&a[0]?a[0]:null}
+  if(/wie sp(ä|ae)t|uhrzeit|wieviel uhr|wie viel uhr/.test(t)){var n=new Date();return "Es ist "+n.getHours()+" Uhr "+(n.getMinutes()<10?"0":"")+n.getMinutes()+"."}
+  if(/datum|welcher tag|welchen tag/.test(t)){return "Heute ist "+new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"."}
+  if(/^(hallo|hi|hey|moin|servus)\b|wie geht/.test(t))return "Moin, "+NAME+". Mir geht es gut. Sag zum Beispiel Nachrichten, Depot, Dynamo oder Mein Tag.";
+  if(/danke|dankesch/.test(t))return "Gern, "+NAME+".";
+  if(/wer bist du|was kannst du|hilfe|was geht/.test(t))return "Ich bin Jarvis. Ich lese dir Nachrichten, M\u00e4rkte, dein Depot, deinen Tagesplan, Dynamo und deine A-Jugend vor. Sag einfach, was du wissen willst.";
+  if(d&&/n(ä|ae)chste.*(spiel|gegner)|wann spielt|gegen wen|spielplan/.test(t)&&!/jugend|mein/.test(t)){var m=nx(d.naechste);if(m)return "Dynamo spielt als N\u00e4chstes: "+m.t+", "+m.d+", "+(m.ort||"")+". Danach: "+(d.naechste.slice(1,3).map(function(x){return x.t+", "+x.d}).join(". "))+"."}
+  if(f&&/(jugend|mein verein|meine mannschaft|mein spiel|mein team).*(spiel|wann|n(ä|ae)chste)|wann spiele ich|wann ist mein spiel|mein n(ä|ae)chstes spiel|n(ä|ae)chstes spiel von mir|wann ist (mein|unser) n(ä|ae)chstes/.test(t)){var g=nx(f.naechste);if(g)return "Dein n\u00e4chstes Spiel: "+g.t+", "+g.d+", "+(g.ort||"")+"."}
+  if(d&&/tabelle|platz|punkte|wie steht dynamo|wie steht es um dynamo/.test(t)&&!/jugend|mein/.test(t))return "Dynamo steht auf Platz "+d.liga.platz+" mit "+d.liga.punkte+" Punkten aus "+d.liga.sp+" Spielen. Die Bilanz: "+d.liga.bilanz.replace(/-/g," ")+".";
+  if(d&&/letzte.*(spiel|ergebnis)|wie hat dynamo|ergebnis/.test(t)){var l=nx(d.letzte);if(l)return "Zuletzt: "+l.t+", Ergebnis "+l.e+".";}
+  if(d&&/trainer/.test(t))return "Der Trainer von Dynamo ist "+d.trainer+".";
+  if(d&&/neuzug|neue spieler|neu.*spieler|transfer/.test(t))return "Neu bei Dynamo: "+(d.neu||[]).join(", ")+".";
+  if(/kontostand|wieviel.*(investiert|eingesetzt)|wie viel.*(investiert|eingesetzt)/.test(t))return depotSummary();
+  return "";
+}
 async function userSend(text){
   text=text.trim();if(!text)return;$("q").value="";sub(text);
+  var lo0=localAnswer(text);if(lo0){say(lo0);return}
   var r=route(text);
   if(r==="silent"){afterSpeak();return}
   if(r)return;
-  if(!sample){say("Dafür fehlt mir hier das Denkmodul. Sag zum Beispiel Nachrichten, Märkte, Depot, Dynamo oder Mein Tag.");return}
+  var lo=localAnswer(text);if(lo){say(lo);return}
+  if(!sample){say("Das habe ich nicht verstanden. Sag zum Beispiel: Nachrichten, Märkte, Depot, Mein Tag, Dynamo, wann spielt Dynamo, oder wann ist mein nächstes Spiel.");return}
   var a=await ask(text);
   if(a)say(a);else afterSpeak();
 }
