@@ -1044,7 +1044,7 @@ function speakBrowser(lines,my){
       if(my!==speakTok||i>=lines.length){res();return}
       var u=new SpeechSynthesisUtterance(lines[i]);u.lang="de-DE";if(deVoice)u.voice=deVoice;u.pitch=PITCH;u.rate=.92;u.volume=1;
       sub(lines[i]);var fin=false,to=setTimeout(function(){if(!fin){fin=true;i++;next()}},Math.max(4000,lines[i].length*140));
-      u.onend=function(){if(fin)return;fin=true;clearTimeout(to);i++;next()};u.onerror=function(){if(fin)return;fin=true;clearTimeout(to);i++;next()};
+      u.onstart=function(){$("spkState").textContent="Stimme: spricht"};u.onend=function(){$("spkState").textContent="Stimme: bereit";if(fin)return;fin=true;clearTimeout(to);i++;next()};u.onerror=function(e){$("diag").textContent="Stimme-Fehler: "+((e&&e.error)||"?");if(fin)return;fin=true;clearTimeout(to);i++;next()};
       try{synth.speak(u)}catch(e){res()}
     }
     try{synth.cancel()}catch(e){}
@@ -1092,17 +1092,17 @@ function startListen(fromTap){
 }
 function startSR(fromTap){
   var r=new SR(),finalT="",last="",tmr=null,done=false;
-  r.lang="de-DE";r.continuous=true;r.interimResults=true;
+  r.lang="de-DE";var iosx=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);r.continuous=!iosx;r.interimResults=true;
   function deliver(){var t=(finalT||last).trim();$("q").value="";if(t.length>1)userSend(t);else if(convo&&!srBlocked&&!needTap)setTimeout(function(){startListen(false)},600)}
   function finish(){if(done)return;done=true;clearTimeout(tmr);try{r.onend=null;r.abort()}catch(e){}srRec=null;setListening(false);deliver()}
-  r.onstart=function(){setListening(true)};
-  r.onresult=function(e){var t="",f="";for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+" ";if(e.results[i].isFinal)f+=e.results[i][0].transcript+" "}last=t.trim();finalT=f.trim();sub(last);clearTimeout(tmr);tmr=setTimeout(finish,1400)};
+  r.onstart=function(){setListening(true);$("diag").textContent="Mikro läuft, ich warte auf deine Stimme"};
+  r.onresult=function(e){try{$("diag").textContent="Gehört: "+e.results[e.results.length-1][0].transcript}catch(x){}var t="",f="";for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+" ";if(e.results[i].isFinal)f+=e.results[i][0].transcript+" "}last=t.trim();finalT=f.trim();sub(last);clearTimeout(tmr);tmr=setTimeout(finish,1400)};
   r.onerror=function(e){
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
       done=true;clearTimeout(tmr);srRec=null;setListening(false);
       if(fromTap){srBlocked=true;$("micState").textContent="Mikro: blockiert";sub("Dieser Browser lässt das Mikrofon hier nicht zu. Ich probiere den anderen Weg.");if(dict)dict.start().catch(function(){})}
       else{needTap=true;micUi()}
-    }else if(e.error!=="no-speech"&&e.error!=="aborted"){$("micState").textContent="Mikro: "+e.error}
+    }else if(e.error!=="aborted"){$("micState").textContent="Mikro: "+e.error;$("diag").textContent="Mikro-Fehler: "+e.error}
   };
   r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);deliver()};
   srRec=r;try{r.start()}catch(e){srRec=null;if(fromTap){srBlocked=true;if(dict)dict.start().catch(function(){})}else{needTap=true;micUi()}}
@@ -1268,4 +1268,4 @@ requestAnimationFrame(drawRobot);requestAnimationFrame(drawGlobe);
 </script>
 </body>
 </html>
-<!-- neu 19:50 -->
+
