@@ -32,6 +32,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;back
 .clock span{font-size:13px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
 .status{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}.dot.off{background:#7d6a60;box-shadow:none}
+.quick{display:none!important}
 .pill{padding:9px 15px;border-radius:999px;background:rgba(255,110,50,.08);border:1px solid var(--ln);font-size:15px;font-weight:600;transition:background .3s,transform .3s var(--ease)}
 .pill:active{transform:scale(.95);background:rgba(255,110,50,.25)}
 .col,.center,.hud{min-width:0}
@@ -1036,15 +1037,14 @@ var BADV=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bubbles|bad news|w
 function devList(){
   if(!synth)return [];var vs=synth.getVoices()||[];
   var de=vs.filter(function(v){return /^de/i.test(v.lang)&&!BADV.test(v.name)});
-  function sc(v){var n=v.name,k=0;if(/premium|enhanced|erweitert|siri/i.test(n))k+=5;if(/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|male|männlich/i.test(n))k+=3;if(/anna|petra|marlene|vicki|katja|helena|female/i.test(n))k-=2;if(v.localService)k+=1;return k}
+  function sc(v){var n=v.name,k=0;if(/premium|enhanced|erweitert|siri/i.test(n))k+=8;if(/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|male|männlich/i.test(n))k+=1;if(v.localService)k+=1;return k}
   de.sort(function(a,b){return sc(b)-sc(a)});return de;
 }
 var MALE=/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|jorg|male|männlich|daniel|diego/i,haveMale=false;
 function pickVoice(){
   var L=devList();deVoice=null;
-  for(var i=0;i<L.length;i++)if(MALE.test(L[i].name)){deVoice=L[i];break}
-  haveMale=!!deVoice;if(!deVoice)deVoice=L[0]||null;
-  if(window.JV_STANDALONE)PITCH=haveMale?1:.78;
+  deVoice=L[0]||null;haveMale=!!deVoice&&MALE.test(deVoice.name);
+  if(window.JV_STANDALONE)PITCH=1;
 }
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
 function speakBrowser(lines,my){
@@ -1152,6 +1152,9 @@ function depotSummary(){
 function daySummary(){
   var d=new Date(),today=calEvents.filter(function(e){return new Date(e.when).toDateString()===d.toDateString()}),open=plan.filter(function(p){return !p.done}),o=[];
   o.push(today.length?"Heute im Kalender: "+today.map(function(e){return e.title+(e.allday?"":" um "+pad(new Date(e.when).getHours())+":"+pad(new Date(e.when).getMinutes())+" Uhr")}).join(", ")+".":"Im Kalender steht heute nichts.");
+  var now=new Date(),lim=new Date(now.getTime()+8*864e5),nx=calEvents.filter(function(e){var w=new Date(e.when);return w>now&&w<lim&&w.toDateString()!==now.toDateString()}).sort(function(a,b){return new Date(a.when)-new Date(b.when)}).slice(0,6);
+  if(nx.length)o.push("In den nächsten Tagen: "+nx.map(function(e){return new Date(e.when).toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})+", "+e.title}).join(". ")+".");
+  else o.push("In den nächsten Tagen steht nichts Besonderes an.");
   o.push(open.length?"Offen in deinem Plan: "+open.slice(0,5).map(function(p){return (p.t?p.t+" Uhr ":"")+p.x}).join(", ")+".":"Dein Tagesplan ist leer. Soll ich einen machen?");
   return o.join(" ");
 }
@@ -1167,7 +1170,7 @@ function route(text,force){
   if(/weltreise|nachricht|news|passiert|\blage\b|welt/.test(t)||t==="news"){goPage(0);if(sheetName)closeSheet();tourStart();return true}
   if(/börse|aktie|markt|dax|dow|kurs/.test(t)||t==="markt"){goPage(0);openSheet("markt");say("Die Märkte. "+MKT_TXT);return true}
   if(/depot|portfolio|investier/.test(t)||t==="depot"){goPage(0);selSym=null;openSheet("depot");say(depotSummary());return true}
-  if(/kalender|termin|tagesplan|mein tag|heute/.test(t)||t==="tag"){goPage(0);openSheet("tag");say(daySummary());return true}
+  if(/kalender|termin|tagesplan|mein tag|heute|morgen|n(ä|ae)chsten tage|diese woche|was steht an|was muss ich|mein plan|wochenplan/.test(t)||t==="tag"){goPage(0);openSheet("tag");say(daySummary());return true}
   return false;
 }
 function localAnswer(text){
@@ -1224,7 +1227,7 @@ async function wireCaps(){
   if(tts){try{tts.onLine(function(o){var i=typeof o.id==="number"?o.id:(typeof o.line==="number"?o.line:null);if(i!==null&&curLines[i])sub(curLines[i])})}catch(e){}}
   if(window.JV_STANDALONE&&synth){
     VOICES=["auto"];VOICE="auto";pickVoice();
-    function vinfo(){pickVoice();$("spkState").textContent="Stimme: "+(deVoice?deVoice.name:"Standard")+(haveMale?"":" (keine Männerstimme installiert)")}
+    function vinfo(){pickVoice();$("spkState").textContent="Stimme: "+(deVoice?deVoice.name:"Standard")+(deVoice&&/premium|enhanced|erweitert/i.test(deVoice.name)?"":" (Standardstimme)")}
     vinfo();try{synth.onvoiceschanged=vinfo}catch(e){}
     $("voiceSel").hidden=true;
     $("voice").hidden=false;$("voice").addEventListener("click",function(){speakOn=!speakOn;$("voice").textContent=speakOn?"Ton an":"Ton aus";if(!speakOn)hardStopSpeech()});
@@ -1272,7 +1275,7 @@ function brief(){
 }
 function greet(){
   var h=new Date().getHours();
-  say((h>=18||h<4?"Guten Abend, ":"Moin, ")+NAME+". Was geht?");
+  say((h>=18||h<4?"Guten Abend, ":"Moin, ")+NAME+". Schön, dass du da bist. Was möchtest du hören: die Nachrichten, deinen Tagesplan oder was bei Dynamo los ist?");
 }
 function renderAll(){renderSport();renderHome();renderNews();renderCard();renderMarkets();renderDepot();renderPlan()}
 $("startBtn").addEventListener("click",function(){
