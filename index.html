@@ -393,7 +393,7 @@ function loadData(){
     if(typeof d.fx==="number")FX=d.fx;
     if(Array.isArray(d.positions)&&d.positions.length)POSITIONS=d.positions;
     if(Array.isArray(d.events))dataEv=d.events;
-    if(d.dynamo)SPORT.dynamo=d.dynamo;if(d.sf)SPORT.sf=d.sf;
+    if(d.dynamo)SPORT.dynamo=d.dynamo;if(Array.isArray(d.history))HIST=d.history;if(d.sf)SPORT.sf=d.sf;
     mergeCal();renderAll();
   }).catch(function(){});
 }
@@ -1158,6 +1158,17 @@ function depotSummary(){
   else s+="Die Kurse kommen mit dem nächsten Morgen-Update, dann sage ich dir für jeden Wert, wie viel Prozent er seit dem Kauf gemacht hat. ";
   return s+"Ich zeige nur an, ich handle nicht.";
 }
+var HIST=[];
+function histSummary(){
+  if(!HIST.length)return "Einen Rückblick habe ich noch nicht. Ab morgen früh speichere ich jeden Tag.";
+  var todayKey=new Date().toISOString().slice(0,10),h=HIST.filter(function(x){return x.date<todayKey}).slice(-1)[0]||HIST[HIST.length-1];
+  var o=["Rückblick auf den "+new Date(h.date+"T12:00:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})+"."];
+  if(h.mktTxt)o.push("Märkte: "+h.mktTxt);
+  if(h.news&&h.news.length)o.push("Die wichtigsten Nachrichten waren: "+h.news.slice(0,4).join(". ")+".");
+  var pr=(h.positions||[]).filter(function(p){return p.now!=null});
+  if(pr.length)o.push("Kurse: "+pr.map(function(p){return p.sym+" "+String(p.now).replace(".",",")+" "+(p.cur||"")}).join(", ")+".");
+  return o.join(" ");
+}
 function daySummary(){
   var d=new Date(),today=calEvents.filter(function(e){return new Date(e.when).toDateString()===d.toDateString()}),open=plan.filter(function(p){return !p.done}),o=[];
   o.push(today.length?"Heute im Kalender: "+today.map(function(e){return e.title+(e.allday?"":" um "+pad(new Date(e.when).getHours())+":"+pad(new Date(e.when).getMinutes())+" Uhr")}).join(", ")+".":"Im Kalender steht heute nichts.");
@@ -1169,6 +1180,7 @@ function daySummary(){
 }
 function route(text,force){
   var t=text.toLowerCase();
+  if(/gestern|vortag|letzten tag|r(ü|ue)ckblick|wie war (der|mein) (tag|tag gestern)/.test(t)){say(histSummary());return true}
   if(/dynamo|\bsgd\b|schwarz.?gelb/.test(t)){goPage(1);say(dynamoSummary(/aufstellung/.test(t)));return true}
   if(/a-?jugend|sportfreunde|mein verein|meine mannschaft|mein team/.test(t)){goPage(2);say(sfSummary());return true}
   if(/zentrale|startseite|hauptseite|zurück zur/.test(t)){goPage(0);if(sheetName)closeSheet();return "silent"}

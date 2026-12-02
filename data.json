@@ -556,5 +556,87 @@
     "ort": "Auswärts"
    }
   ]
- }
+ },
+ "history": [
+  {
+   "date": "2026-12-02",
+   "stamp": "Stand 2. Dezember 2026, abends",
+   "mktTxt": "Schlusskurse vom 1. Dezember 2026. Der DAX setzte seine Erholung fort, gestützt von besseren Konjunkturdaten und einer niedriger als erwarteten Inflation im Euroraum. Der Dow Jones verbuchte den sechsten Gewinntag in Folge, die Rendite zehnjähriger US-Anleihen sprang über 5 Prozent. Heute steht die erste Schätzung der November-Inflation im Euroraum an, der Oktoberwert lag bei 4,0 Prozent. Die Ölpreise sind stark gestiegen.",
+   "markets": [
+    {
+     "n": "DAX",
+     "v": "25.558,80",
+     "c": "+0,73 %",
+     "up": true
+    },
+    {
+     "n": "Dow Jones",
+     "v": "50.935,33",
+     "c": "+0,22 %",
+     "up": true
+    },
+    {
+     "n": "MDAX",
+     "v": "29.993,71",
+     "c": "+1,07 %",
+     "up": true
+    },
+    {
+     "n": "Siemens Energy",
+     "v": "DAX-Spitze",
+     "c": "+3,9 %",
+     "up": true
+    },
+    {
+     "n": "Cisco",
+     "v": "Dow-Spitze",
+     "c": "+3,62 %",
+     "up": true
+    },
+    {
+     "n": "Microsoft",
+     "v": "Dow-Schlusslicht",
+     "c": "-2,41 %",
+     "up": false
+    }
+   ],
+   "news": [
+    "Xi empfängt Kim Jong Un zum Staatsbesuch in Peking",
+    "USA planen zusätzliche Zölle auf Stahl und Aluminium aus der EU",
+    "Estland schließt die Grenze zu Russland, Lkw stauen sich in Lettland",
+    "Nato-Außenminister beraten über Schutz vor russischen Angriffen",
+    "Bundesregierung einigt sich auf einen Spritpreisdeckel",
+    "Google stoppt Bau eines KI-Rechenzentrums in Belgien",
+    "Trump: Kein Abkommen mehr mit dem Iran, Ölpreis springt",
+    "Russland und die Ukraine liefern sich tödliche Angriffe"
+   ],
+   "positions": [
+    {
+     "sym": "NVIDIA",
+     "now": null,
+     "cur": "EUR"
+    },
+    {
+     "sym": "Nebius Group (A)",
+     "now": null,
+     "cur": "EUR"
+    },
+    {
+     "sym": "Anthropic (IPO)",
+     "now": null,
+     "cur": "EUR"
+    },
+    {
+     "sym": "TSMC (ADR)",
+     "now": null,
+     "cur": "EUR"
+    },
+    {
+     "sym": "IonQ",
+     "now": null,
+     "cur": "EUR"
+    }
+   ]
+  }
+ ]
 }
