@@ -1078,7 +1078,7 @@ async function say(text){
 }
 function afterSpeak(){
   setTimeout(function(){if(MODE.v==="idle"&&!listening)sub("")},1800);
-  if(convo&&!tourId&&!busy)setTimeout(function(){startListen(false)},350);
+  if(convo&&!tourId&&!busy)setTimeout(function(){startListen(false)},900);
 }
 /* Eingabe: Browser-Spracherkennung, sonst Claude-Diktat */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1095,7 +1095,7 @@ function stopListen(){
   if(listening)setListening(false);
 }
 function startListen(fromTap){
-  if(listening||busy||MODE.v==="speak")return;
+  if(listening||srRec||busy||MODE.v==="speak")return;
   if(SR&&!srBlocked){startSR(!!fromTap);return}
   if(dict){dict.start().catch(function(){needTap=true;micUi()});return}
   $("micState").textContent="Mikro: nicht verfügbar";sub("Hier kann ich dich nicht hören. Öffne mich in Safari oder in der Claude-App.");
@@ -1105,8 +1105,9 @@ function startSR(fromTap){
   r.lang="de-DE";var iosx=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);r.continuous=!iosx;r.interimResults=true;
   function deliver(){var t=(finalT||last).trim();$("q").value="";if(t.length>1)userSend(t);else if(convo&&!srBlocked&&!needTap)setTimeout(function(){startListen(false)},600)}
   function finish(){if(done)return;done=true;clearTimeout(tmr);try{r.onend=null;r.abort()}catch(e){}srRec=null;setListening(false);deliver()}
+  r.onaudiostart=function(){$("diag").textContent="Mikro nimmt auf"};r.onsoundstart=function(){$("diag").textContent="Geräusch erkannt"};r.onspeechstart=function(){$("diag").textContent="Sprache erkannt"};
   r.onstart=function(){setListening(true);$("diag").textContent="Mikro läuft, ich warte auf deine Stimme"};
-  r.onresult=function(e){try{$("diag").textContent="Gehört: "+e.results[e.results.length-1][0].transcript}catch(x){}var t="",f="";for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+" ";if(e.results[i].isFinal)f+=e.results[i][0].transcript+" "}last=t.trim();finalT=f.trim();sub(last);clearTimeout(tmr);tmr=setTimeout(finish,1400)};
+  r.onresult=function(e){try{$("diag").textContent="Gehört: "+e.results[e.results.length-1][0].transcript}catch(x){}var t="",f="";for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+" ";if(e.results[i].isFinal)f+=e.results[i][0].transcript+" "}last=t.trim();finalT=f.trim();sub(last);clearTimeout(tmr);tmr=setTimeout(finish,1200)};
   r.onerror=function(e){
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
       done=true;clearTimeout(tmr);srRec=null;setListening(false);
