@@ -1026,15 +1026,23 @@ function sysPrompt(){
 }
 function chunks(text){
   var out=[],parts=text.replace(/\s+/g," ").match(/[^.!?]+[.!?]*\s*/g)||[text];
-  parts.forEach(function(s){s=s.trim();if(!s)return;while(s.length>150){var k=s.lastIndexOf(", ",150);if(k<40)k=s.lastIndexOf(" ",150);if(k<40)k=150;out.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim()}if(s)out.push(s)});
-  return out.length?out:[text];
+  parts.forEach(function(s){s=s.trim();if(!s)return;while(s.length>260){var k=s.lastIndexOf(", ",260);if(k<80)k=s.lastIndexOf(" ",260);if(k<80)k=260;out.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim()}if(s)out.push(s)});
+  var m=[],cur="";out.forEach(function(x){if((cur+" "+x).length<=260&&cur){cur+=" "+x}else{if(cur)m.push(cur);cur=x}});if(cur)m.push(cur);
+  return m.length?m:[text];
 }
 /* Ausgabe: Browser-Stimme (tief einstellbar) oder Claude-Stimme */
-var synth=window.speechSynthesis||null,deVoice=null,PITCH=(window.JV_STANDALONE?.88:.55),VOICES=[],VOICE=lsGet("jv_voice2",""),RATE=.88,curLines=[],convo=false,needTap=false,srBlocked=false,srRec=null;
+var synth=window.speechSynthesis||null,deVoice=null,PITCH=(window.JV_STANDALONE?1:.55),VOICES=[],VOICE=lsGet("jv_voice2",""),RATE=.88,curLines=[],convo=false,needTap=false,srBlocked=false,srRec=null;
+var BADV=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|bubbles|bad news|whisper|zarvox|trinoids|cellos|bells|organ|albert|jester|superstar|wobble|boing|bahh|fred|junior|ralph|kathy|good news|hysterical|pipe/i;
+function devList(){
+  if(!synth)return [];var vs=synth.getVoices()||[];
+  var de=vs.filter(function(v){return /^de/i.test(v.lang)&&!BADV.test(v.name)});
+  function sc(v){var n=v.name,k=0;if(/premium|enhanced|erweitert|siri/i.test(n))k+=5;if(/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|male|männlich/i.test(n))k+=3;if(/anna|petra|marlene|vicki|katja|helena|female/i.test(n))k-=2;if(v.localService)k+=1;return k}
+  de.sort(function(a,b){return sc(b)-sc(a)});return de;
+}
 function pickVoice(){
-  if(!synth)return;var vs=synth.getVoices()||[],de=vs.filter(function(v){return /^de/i.test(v.lang)});
-  var male=de.filter(function(v){return /martin|markus|yannick|stefan|hans|reed|daniel|thomas|jörg|viktor|male|männlich/i.test(v.name)});
-  var q=function(v){return /premium|enhanced|erweitert|siri/i.test(v.name)?1:0};var pool=male.length?male:de;pool.sort(function(a,b){return q(b)-q(a)});deVoice=pool[0]||null;
+  var L=devList(),saved=lsGet("jv_vname","");deVoice=null;
+  for(var i=0;i<L.length;i++)if(L[i].name===saved)deVoice=L[i];
+  if(!deVoice)deVoice=L[0]||null;
 }
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
 function speakBrowser(lines,my){
@@ -1042,7 +1050,7 @@ function speakBrowser(lines,my){
     var i=0;
     function next(){
       if(my!==speakTok||i>=lines.length){res();return}
-      var u=new SpeechSynthesisUtterance(lines[i]);u.lang="de-DE";if(deVoice)u.voice=deVoice;u.pitch=PITCH;u.rate=.92;u.volume=1;
+      var u=new SpeechSynthesisUtterance(lines[i]);u.lang="de-DE";if(deVoice)u.voice=deVoice;u.pitch=PITCH;u.rate=window.JV_STANDALONE?.98:.92;u.volume=1;
       sub(lines[i]);var fin=false,to=setTimeout(function(){if(!fin){fin=true;i++;next()}},Math.max(4000,lines[i].length*140));
       u.onstart=function(){$("spkState").textContent="Stimme: spricht"};u.onend=function(){$("spkState").textContent="Stimme: bereit";if(fin)return;fin=true;clearTimeout(to);i++;next()};u.onerror=function(e){$("diag").textContent="Stimme-Fehler: "+((e&&e.error)||"?");if(fin)return;fin=true;clearTimeout(to);i++;next()};
       try{synth.speak(u)}catch(e){res()}
@@ -1107,6 +1115,7 @@ function startSR(fromTap){
   r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);deliver()};
   srRec=r;try{r.start()}catch(e){srRec=null;if(fromTap){srBlocked=true;if(dict)dict.start().catch(function(){})}else{needTap=true;micUi()}}
 }
+setInterval(function(){if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec)startListen(false)},2500);
 function convoOn(){convo=true;needTap=false;micUi();startListen(true)}
 function convoOff(){convo=false;needTap=false;stopListen();hardStopSpeech();sub("");micUi()}
 $("mic").addEventListener("click",function(){
@@ -1211,10 +1220,20 @@ async function wireCaps(){
   loadCal();
   try{tts=await claude.use("tts")}catch(e){tts=null}
   if(tts){try{tts.onLine(function(o){var i=typeof o.id==="number"?o.id:(typeof o.line==="number"?o.line:null);if(i!==null&&curLines[i])sub(curLines[i])})}catch(e){}}
+  if(window.JV_STANDALONE&&synth){
+    VOICES=["auto"];VOICE="auto";pickVoice();
+    $("spkState").textContent="Stimme: "+(deVoice?deVoice.name:"Standard");
+    $("voiceSel").hidden=false;$("voiceSel").textContent="Stimme wechseln";
+    $("voiceSel").addEventListener("click",function(){var L=devList();if(!L.length){$("diag").textContent="Keine deutsche Stimme gefunden. Lade eine unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.";return}
+      var k=L.indexOf(deVoice);deVoice=L[(k+1)%L.length];lsSet("jv_vname",deVoice.name);$("spkState").textContent="Stimme: "+deVoice.name;say("Moin, "+NAME+". So klinge ich jetzt.")});
+    $("voice").hidden=false;$("voice").addEventListener("click",function(){speakOn=!speakOn;$("voice").textContent=speakOn?"Ton an":"Ton aus";if(!speakOn)hardStopSpeech()});
+  }
+  else
   VOICES=(synth?["tief"]:[]).concat(tts?["buttery","glassy","rounded","airy"]:[]);
   if(VOICES.indexOf(VOICE)<0)VOICE=VOICES[0]||"";
-  $("spkState").textContent=VOICES.length?"Stimme: "+VOICE:"Stimme: keine";
-  if(VOICES.length){
+  var SA=window.JV_STANDALONE&&synth;
+  if(!SA)$("spkState").textContent=VOICES.length?"Stimme: "+VOICE:"Stimme: keine";
+  if(VOICES.length&&!SA){
     $("voiceSel").hidden=false;$("voiceSel").textContent="Stimme: "+VOICE;
     $("voiceSel").addEventListener("click",function(){VOICE=VOICES[(VOICES.indexOf(VOICE)+1)%VOICES.length];lsSet("jv_voice2",VOICE);$("voiceSel").textContent="Stimme: "+VOICE;$("spkState").textContent="Stimme: "+VOICE;say("Moin, "+NAME+". So klinge ich jetzt.")});
     $("voice").hidden=false;$("voice").addEventListener("click",function(){speakOn=!speakOn;$("voice").textContent=speakOn?"Ton an":"Ton aus";$("voice").setAttribute("aria-pressed",String(speakOn));if(!speakOn)hardStopSpeech()});
