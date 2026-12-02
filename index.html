@@ -1039,10 +1039,12 @@ function devList(){
   function sc(v){var n=v.name,k=0;if(/premium|enhanced|erweitert|siri/i.test(n))k+=5;if(/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|male|männlich/i.test(n))k+=3;if(/anna|petra|marlene|vicki|katja|helena|female/i.test(n))k-=2;if(v.localService)k+=1;return k}
   de.sort(function(a,b){return sc(b)-sc(a)});return de;
 }
+var MALE=/martin|markus|yannick|stefan|hans|thomas|viktor|jörg|jorg|male|männlich|daniel|diego/i,haveMale=false;
 function pickVoice(){
-  var L=devList(),saved=lsGet("jv_vname","");deVoice=null;
-  for(var i=0;i<L.length;i++)if(L[i].name===saved)deVoice=L[i];
-  if(!deVoice)deVoice=L[0]||null;
+  var L=devList();deVoice=null;
+  for(var i=0;i<L.length;i++)if(MALE.test(L[i].name)){deVoice=L[i];break}
+  haveMale=!!deVoice;if(!deVoice)deVoice=L[0]||null;
+  if(window.JV_STANDALONE)PITCH=haveMale?1:.78;
 }
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
 function speakBrowser(lines,my){
@@ -1115,7 +1117,7 @@ function startSR(fromTap){
   r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);deliver()};
   srRec=r;try{r.start()}catch(e){srRec=null;if(fromTap){srBlocked=true;if(dict)dict.start().catch(function(){})}else{needTap=true;micUi()}}
 }
-setInterval(function(){if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec)startListen(false)},2500);
+var lastTry=0;setInterval(function(){var n=Date.now();if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec&&n-lastTry>5000){lastTry=n;startListen(false)}},1500);
 function convoOn(){convo=true;needTap=false;micUi();startListen(true)}
 function convoOff(){convo=false;needTap=false;stopListen();hardStopSpeech();sub("");micUi()}
 $("mic").addEventListener("click",function(){
@@ -1222,10 +1224,9 @@ async function wireCaps(){
   if(tts){try{tts.onLine(function(o){var i=typeof o.id==="number"?o.id:(typeof o.line==="number"?o.line:null);if(i!==null&&curLines[i])sub(curLines[i])})}catch(e){}}
   if(window.JV_STANDALONE&&synth){
     VOICES=["auto"];VOICE="auto";pickVoice();
-    $("spkState").textContent="Stimme: "+(deVoice?deVoice.name:"Standard");
-    $("voiceSel").hidden=false;$("voiceSel").textContent="Stimme wechseln";
-    $("voiceSel").addEventListener("click",function(){var L=devList();if(!L.length){$("diag").textContent="Keine deutsche Stimme gefunden. Lade eine unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.";return}
-      var k=L.indexOf(deVoice);deVoice=L[(k+1)%L.length];lsSet("jv_vname",deVoice.name);$("spkState").textContent="Stimme: "+deVoice.name;say("Moin, "+NAME+". So klinge ich jetzt.")});
+    function vinfo(){pickVoice();$("spkState").textContent="Stimme: "+(deVoice?deVoice.name:"Standard")+(haveMale?"":" (keine Männerstimme installiert)")}
+    vinfo();try{synth.onvoiceschanged=vinfo}catch(e){}
+    $("voiceSel").hidden=true;
     $("voice").hidden=false;$("voice").addEventListener("click",function(){speakOn=!speakOn;$("voice").textContent=speakOn?"Ton an":"Ton aus";if(!speakOn)hardStopSpeech()});
   }
   else
