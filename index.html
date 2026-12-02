@@ -1065,7 +1065,7 @@ function hardStopSpeech(){speakTok++;try{if(tts)tts.stop()}catch(e){}try{if(synt
 async function say(text){
   if(!text)return;
   var cs=chunks(text);curLines=cs;sub(cs[0]);
-  stopListen();
+  if(!srRec)stopListen();
   var my=++speakTok;try{if(tts)tts.stop()}catch(e){}try{if(synth)synth.cancel()}catch(e){}
   var useB=!!synth&&(VOICE==="tief"||!tts);
   if(!speakOn||(!useB&&!tts)){setTimeout(function(){if(my===speakTok)afterSpeak()},Math.min(7000,text.length*50));return}
@@ -1077,6 +1077,7 @@ async function say(text){
   if(my===speakTok){MODE.v="idle";afterSpeak()}
 }
 function afterSpeak(){
+  muteUntil=Date.now()+900;if(srRec&&listening&&MODE.v==="idle")MODE.v="listen";
   setTimeout(function(){if(MODE.v==="idle"&&!listening)sub("")},1800);
   if(convo&&!tourId&&!busy)setTimeout(function(){startListen(false)},900);
 }
@@ -1100,22 +1101,28 @@ function startListen(fromTap){
   if(dict){dict.start().catch(function(){needTap=true;micUi()});return}
   $("micState").textContent="Mikro: nicht verfügbar";sub("Hier kann ich dich nicht hören. Öffne mich in Safari oder in der Claude-App.");
 }
+var muteUntil=0;
 function startSR(fromTap){
-  var r=new SR(),finalT="",last="",tmr=null,done=false;
-  r.lang="de-DE";var iosx=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);r.continuous=!iosx;r.interimResults=true;
-  function deliver(){var t=(finalT||last).trim();$("q").value="";if(t.length>1)userSend(t);else if(convo&&!srBlocked&&!needTap)setTimeout(function(){startListen(false)},600)}
-  function finish(){if(done)return;done=true;clearTimeout(tmr);try{r.onend=null;r.abort()}catch(e){}srRec=null;setListening(false);deliver()}
+  var r=new SR(),base=0,last="",tmr=null,done=false;
+  r.lang="de-DE";r.continuous=true;r.interimResults=true;
+  function flush(){clearTimeout(tmr);var t=last.trim();last="";if(t.length>1)userSend(t)}
   r.onaudiostart=function(){$("diag").textContent="Mikro nimmt auf"};r.onsoundstart=function(){$("diag").textContent="Geräusch erkannt"};r.onspeechstart=function(){$("diag").textContent="Sprache erkannt"};
   r.onstart=function(){setListening(true);$("diag").textContent="Mikro läuft, ich warte auf deine Stimme"};
-  r.onresult=function(e){try{$("diag").textContent="Gehört: "+e.results[e.results.length-1][0].transcript}catch(x){}var t="",f="";for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript+" ";if(e.results[i].isFinal)f+=e.results[i][0].transcript+" "}last=t.trim();finalT=f.trim();sub(last);clearTimeout(tmr);tmr=setTimeout(finish,1200)};
+  r.onresult=function(e){
+    if(e.results.length<base)base=0;
+    if(MODE.v==="speak"||busy||Date.now()<muteUntil){base=e.results.length;last="";clearTimeout(tmr);return}
+    var t="";for(var i=base;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";
+    last=t.trim();if(!last)return;$("diag").textContent="Gehört: "+last;sub(last);
+    var len=e.results.length;clearTimeout(tmr);tmr=setTimeout(function(){base=len;flush()},1300);
+  };
   r.onerror=function(e){
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
       done=true;clearTimeout(tmr);srRec=null;setListening(false);
       if(fromTap){srBlocked=true;$("micState").textContent="Mikro: blockiert";sub("Dieser Browser lässt das Mikrofon hier nicht zu. Ich probiere den anderen Weg.");if(dict)dict.start().catch(function(){})}
       else{needTap=true;micUi()}
-    }else if(e.error!=="aborted"){$("micState").textContent="Mikro: "+e.error;$("diag").textContent="Mikro-Fehler: "+e.error}
+    }else if(e.error!=="aborted"&&e.error!=="no-speech"){$("micState").textContent="Mikro: "+e.error;$("diag").textContent="Mikro-Fehler: "+e.error}
   };
-  r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);deliver()};
+  r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);var t=last.trim();last="";if(t.length>1)userSend(t);if(convo&&!needTap&&!srBlocked)setTimeout(function(){startListen(false)},500)};
   srRec=r;try{r.start()}catch(e){srRec=null;if(fromTap){srBlocked=true;if(dict)dict.start().catch(function(){})}else{needTap=true;micUi()}}
 }
 var lastTry=0;setInterval(function(){var n=Date.now();if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec&&n-lastTry>5000){lastTry=n;startListen(false)}},1500);
