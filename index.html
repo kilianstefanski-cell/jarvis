@@ -226,6 +226,7 @@ tr.sel td{background:rgba(255,90,30,.12)}
     </div>
     <button type="button" class="orb" id="mic" aria-label="Gespräch starten oder beenden"><svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.93V22h2v-3.07A8 8 0 0 0 20 11h-2Z"/></svg></button>
     <div class="ms" id="diag"></div>
+    <div id="dbg" style="font:11px/1.35 ui-monospace,Menlo,monospace;color:#9a8;max-width:100%;text-align:left;white-space:pre-wrap;margin-top:6px;pointer-events:none"></div>
     <div class="ms" id="micHint">Tippe auf den Knopf, dann reden wir</div>
     <form class="cmd" id="cmd" autocomplete="off" hidden>
             <input id="q" type="text" placeholder="Sprich oder schreib" aria-label="Nachricht an Jarvis" enterkeyhint="send">
@@ -1025,6 +1026,7 @@ function sysPrompt(){
   "Märkte: "+JSON.stringify(MARKETS)+". "+MKT_TXT+" "+
   "Kalender, 14 Tage: "+JSON.stringify(calEvents.slice(0,15))+". Sport (Kilian ist Stürmer der A-Jugend von Sportfreunde 01 Dresden-Nord und Dynamo-Fan): "+JSON.stringify(SPORT)+". Tagesplan: "+JSON.stringify(plan)+". Depot-Käufe (cost = Summe in Euro, now = letzter Kurs oder null): "+JSON.stringify(POSITIONS.concat(pos))+".";
 }
+var DBG=[];function dbg(m){try{var n=new Date();DBG.push(("0"+n.getMinutes()).slice(-2)+":"+("0"+n.getSeconds()).slice(-2)+" "+m);if(DBG.length>9)DBG.shift();var e=document.getElementById("dbg");if(e)e.textContent=DBG.join("\n")}catch(x){}}
 function chunks(text){
   var out=[],parts=text.replace(/\s+/g," ").match(/[^.!?]+[.!?]*\s*/g)||[text];
   parts.forEach(function(s){s=s.trim();if(!s)return;while(s.length>260){var k=s.lastIndexOf(", ",260);if(k<80)k=s.lastIndexOf(" ",260);if(k<80)k=260;out.push(s.slice(0,k+1).trim());s=s.slice(k+1).trim()}if(s)out.push(s)});
@@ -1054,7 +1056,7 @@ function speakBrowser(lines,my){
       if(my!==speakTok||i>=lines.length){res();return}
       var u=new SpeechSynthesisUtterance(lines[i]);u.lang="de-DE";if(deVoice)u.voice=deVoice;u.pitch=PITCH;u.rate=window.JV_STANDALONE?.98:.92;u.volume=1;
       sub(lines[i]);var fin=false,to=setTimeout(function(){if(!fin){fin=true;i++;next()}},Math.max(4000,lines[i].length*140));
-      u.onstart=function(){$("spkState").textContent="Stimme: spricht"};u.onend=function(){$("spkState").textContent="Stimme: bereit";if(fin)return;fin=true;clearTimeout(to);i++;next()};u.onerror=function(e){$("diag").textContent="Stimme-Fehler: "+((e&&e.error)||"?");if(fin)return;fin=true;clearTimeout(to);i++;next()};
+      u.onstart=function(){dbg("stimme an");$("spkState").textContent="Stimme: spricht"};u.onend=function(){$("spkState").textContent="Stimme: bereit";if(fin)return;fin=true;clearTimeout(to);i++;next()};u.onerror=function(e){$("diag").textContent="Stimme-Fehler: "+((e&&e.error)||"?");if(fin)return;fin=true;clearTimeout(to);i++;next()};
       try{synth.speak(u)}catch(e){res()}
     }
     try{synth.cancel()}catch(e){}
@@ -1063,7 +1065,7 @@ function speakBrowser(lines,my){
 }
 function hardStopSpeech(){speakTok++;try{if(tts)tts.stop()}catch(e){}try{if(synth)synth.cancel()}catch(e){}if(MODE.v==="speak")MODE.v="idle"}
 async function say(text){
-  if(!text)return;
+  if(!text)return;dbg("sage: "+text.slice(0,30));
   var cs=chunks(text);curLines=cs;sub(cs[0]);
   if(!srRec)stopListen();
   var my=++speakTok;try{if(tts)tts.stop()}catch(e){}try{if(synth)synth.cancel()}catch(e){}
@@ -1076,7 +1078,7 @@ async function say(text){
   }catch(e){}
   if(my===speakTok){MODE.v="idle";afterSpeak()}
 }
-function afterSpeak(){
+function afterSpeak(){dbg("fertig gesprochen");
   muteUntil=Date.now()+900;if(srRec&&listening&&MODE.v==="idle")MODE.v="listen";
   setTimeout(function(){if(MODE.v==="idle"&&!listening)sub("")},1800);
   if(convo&&!tourId&&!busy)setTimeout(function(){startListen(false)},900);
@@ -1106,29 +1108,29 @@ function startSR(fromTap){
   var r=new SR(),base=0,last="",tmr=null,done=false;
   r.lang="de-DE";r.continuous=true;r.interimResults=true;
   function flush(){clearTimeout(tmr);var t=last.trim();last="";if(t.length>1)userSend(t)}
-  r.onaudiostart=function(){$("diag").textContent="Mikro nimmt auf"};r.onsoundstart=function(){$("diag").textContent="Geräusch erkannt"};r.onspeechstart=function(){$("diag").textContent="Sprache erkannt"};
-  r.onstart=function(){setListening(true);$("diag").textContent="Mikro läuft, ich warte auf deine Stimme"};
+  r.onaudiostart=function(){dbg("audio an");$("diag").textContent="Mikro nimmt auf"};r.onsoundstart=function(){dbg("ton");$("diag").textContent="Geräusch erkannt"};r.onspeechstart=function(){dbg("sprache");$("diag").textContent="Sprache erkannt"};
+  r.onstart=function(){dbg("start");setListening(true);$("diag").textContent="Mikro läuft, ich warte auf deine Stimme"};
   r.onresult=function(e){
     if(e.results.length<base)base=0;
     if(MODE.v==="speak"||busy||Date.now()<muteUntil){base=e.results.length;last="";clearTimeout(tmr);return}
     var t="";for(var i=base;i<e.results.length;i++)t+=e.results[i][0].transcript+" ";
-    last=t.trim();if(!last)return;$("diag").textContent="Gehört: "+last;sub(last);
+    last=t.trim();if(!last)return;dbg("text: "+last);$("diag").textContent="Gehört: "+last;sub(last);
     var len=e.results.length;clearTimeout(tmr);tmr=setTimeout(function(){base=len;flush()},1300);
   };
-  r.onerror=function(e){
+  r.onerror=function(e){dbg("fehler "+e.error);
     if(e.error==="not-allowed"||e.error==="service-not-allowed"){
       done=true;clearTimeout(tmr);srRec=null;setListening(false);
       if(fromTap){srBlocked=true;$("micState").textContent="Mikro: blockiert";sub("Dieser Browser lässt das Mikrofon hier nicht zu. Ich probiere den anderen Weg.");if(dict)dict.start().catch(function(){})}
       else{needTap=true;micUi()}
     }else if(e.error!=="aborted"&&e.error!=="no-speech"){$("micState").textContent="Mikro: "+e.error;$("diag").textContent="Mikro-Fehler: "+e.error}
   };
-  r.onend=function(){if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);var t=last.trim();last="";if(t.length>1)userSend(t);if(convo&&!needTap&&!srBlocked)setTimeout(function(){startListen(false)},500)};
+  r.onend=function(){dbg("ende");if(done)return;done=true;clearTimeout(tmr);srRec=null;setListening(false);var t=last.trim();last="";if(t.length>1)userSend(t);if(convo&&!needTap&&!srBlocked)setTimeout(function(){startListen(false)},500)};
   srRec=r;try{r.start()}catch(e){srRec=null;if(fromTap){srBlocked=true;if(dict)dict.start().catch(function(){})}else{needTap=true;micUi()}}
 }
 var lastTry=0;setInterval(function(){var n=Date.now();if(convo&&!needTap&&!listening&&!busy&&MODE.v!=="speak"&&!tourId&&!srRec&&n-lastTry>5000){lastTry=n;startListen(false)}},1500);
 function convoOn(){convo=true;needTap=false;micUi();startListen(true)}
 function convoOff(){convo=false;needTap=false;stopListen();hardStopSpeech();sub("");micUi()}
-function tapListen(){
+function tapListen(){dbg("tipp");
   hardStopSpeech();convo=true;needTap=false;srBlocked=srBlocked&&false;stopListen();muteUntil=0;busy=false;
   startListen(true);
 }
@@ -1197,7 +1199,7 @@ function localAnswer(text){
   if(/kontostand|wieviel.*(investiert|eingesetzt)|wie viel.*(investiert|eingesetzt)/.test(t))return depotSummary();
   return "";
 }
-async function userSend(text){
+async function userSend(text){dbg("senden: "+text);
   text=text.trim();if(!text)return;$("q").value="";sub(text);
   var lo0=localAnswer(text);if(lo0){say(lo0);return}
   var r=route(text);
